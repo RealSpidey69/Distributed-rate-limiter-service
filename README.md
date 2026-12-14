@@ -85,3 +85,21 @@ Send `X-API-Key: demo` to the example. Missing keys return 401. In production au
 | tests/ | Unit, concurrency and end-to-end HTTP tests |
 | load/ | Local k6 workload |
 | .github/workflows/ | GitHub Actions CI |
+
+## k6 load test
+
+With the local service running and ADMIN_TOKEN exported, run `k6 run load/check.js`. This replaces two rules under the k6-local key. Each allows 40 requests per second. The script alternates algorithms at a combined 200 checks/s for 15 seconds with 12 preallocated virtual users.
+
+Measured on 2026-12-14 using k6 1.0.0 on the same Linux cloud host as Docker Compose (one Node 24 Alpine container and one Redis 7 Alpine container). The local Docker build used an offline npm cache because build containers could not reach the registry.
+
+| Metric | Result |
+| --- | ---: |
+| Checks | 3,000 |
+| Allowed (200) | 1,239 |
+| Blocked (429) | 1,761 |
+| Median HTTP duration | 0.540 ms |
+| p95 HTTP duration | 3.07 ms |
+| Unexpected HTTP failures | 0 / 3,002 |
+| Dropped iterations | 0 |
+
+HTTP metrics include two setup calls. Expected 429 responses count as successful enforcement. The initially full token bucket permits an extra burst. This short loopback run verifies behavior at the stated rate and does not establish maximum throughput.
