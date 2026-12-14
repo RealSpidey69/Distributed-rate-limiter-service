@@ -1,0 +1,38 @@
+{
+  "name": "limiter",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "tsc && node --test dist/tests/*.js",
+    "start": "node dist/src/server.js",
+    "build": "tsc && esbuild dashboard/app.tsx --bundle --minify --outfile=dist/public/app.js && cp dashboard/index.html dist/public/ && npm run build --prefix middleware"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RealSpidey69/Distributed-rate-limiter-service.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/RealSpidey69/Distributed-rate-limiter-service/issues"
+  },
+  "homepage": "https://github.com/RealSpidey69/Distributed-rate-limiter-service#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "ioredis": "^6.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ws": "^8.23.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}
